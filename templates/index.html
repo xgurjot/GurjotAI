@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>GurjotAI</title>
+
+<style>
+
+body{
+    margin:0;
+    background:#0d0d0d;
+    color:white;
+    font-family:Arial;
+    display:flex;
+    height:100vh;
+    overflow:hidden;
+}
+
+.sidebar{
+    width:280px;
+    background:#111;
+    padding:20px;
+    overflow-y:auto;
+    border-right:1px solid #222;
+}
+
+.sidebar h1{
+    font-size:34px;
+}
+
+.history-item{
+    background:#1d1d1d;
+    padding:15px;
+    border-radius:15px;
+    margin-top:15px;
+    font-size:18px;
+}
+
+.main{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+}
+
+.top{
+    padding:20px;
+    border-bottom:1px solid #222;
+    text-align:center;
+}
+
+.logo{
+    font-size:55px;
+    font-weight:bold;
+}
+
+.chat-area{
+    flex:1;
+    overflow-y:auto;
+    padding:30px;
+    display:flex;
+    flex-direction:column;
+}
+
+.user-message{
+    align-self:flex-end;
+    background:#2563eb;
+    padding:18px;
+    border-radius:20px;
+    margin-top:20px;
+    max-width:70%;
+    font-size:22px;
+}
+
+.ai-message{
+    align-self:flex-start;
+    background:#1f1f1f;
+    padding:20px;
+    border-radius:20px;
+    margin-top:15px;
+    max-width:70%;
+    font-size:22px;
+    line-height:1.7;
+    white-space:pre-wrap;
+}
+
+.bottom{
+    padding:20px;
+    border-top:1px solid #222;
+}
+
+form{
+    display:flex;
+}
+
+input{
+    flex:1;
+    padding:22px;
+    font-size:22px;
+    border:none;
+    outline:none;
+    border-radius:18px;
+    background:#1a1a1a;
+    color:white;
+}
+
+button{
+    margin-left:10px;
+    padding:22px;
+    border:none;
+    border-radius:18px;
+    font-size:22px;
+    cursor:pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<h1>💬 History</h1>
+
+{% for chat in history[::-1] %}
+
+<div class="history-item">
+{{ chat.question }}
+</div>
+
+{% endfor %}
+
+</div>
+
+<div class="main">
+
+<div class="top">
+
+<div class="logo">
+🌌 GurjotAI
+</div>
+
+</div>
+
+<div class="chat-area" id="chatArea">
+
+{% for chat in history %}
+
+<div class="user-message">
+{{ chat.question }}
+</div>
+
+<div class="ai-message">
+{{ chat.answer }}
+</div>
+
+{% endfor %}
+
+</div>
+
+<div class="bottom">
+
+<form method="POST">
+
+<input
+type="text"
+name="question"
+placeholder="Ask GurjotAI anything..."
+required
+>
+
+<button type="submit">
+Send
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+<script>
+
+var chatArea = document.getElementById("chatArea");
+
+chatArea.scrollTop = chatArea.scrollHeight;
+
+</script>
+
+</body>
+
+</html>
